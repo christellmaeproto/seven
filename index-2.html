@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Mandatory Uniform</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #071a38, #123f72, #eef4fb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #10284b;
+    }
+
+    .card {
+      width: min(94%, 760px);
+      max-height: 96vh;
+      overflow-y: auto;
+      background: rgba(255,255,255,.96);
+      border-radius: 28px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,.28);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      margin: 4px 0 6px;
+      font-size: clamp(28px, 6vw, 52px);
+      letter-spacing: 2px;
+      color: #0b2d59;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: #4a607b;
+      font-size: 16px;
+    }
+
+    .photo-wrap {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      cursor: pointer;
+    }
+
+    .photo {
+      width: 100%;
+      max-width: 650px;
+      border-radius: 20px;
+      border: 6px solid #123f72;
+      display: block;
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+      transition: transform .25s ease, filter .25s ease;
+    }
+
+    .photo-wrap:hover .photo {
+      transform: scale(1.015);
+    }
+
+    .question {
+      margin: 20px 0 12px;
+      font-size: clamp(20px, 4vw, 30px);
+      font-weight: 800;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 0;
+      padding: 13px 34px;
+      border-radius: 999px;
+      color: white;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 7px 15px rgba(0,0,0,.18);
+      transition: transform .15s ease;
+    }
+
+    button:hover { transform: translateY(-2px) scale(1.03); }
+    .yes { background: #168447; }
+    .no { background: #bd3044; }
+
+    #message {
+      min-height: 42px;
+      margin-top: 16px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .particle {
+      position: fixed;
+      top: -50px;
+      z-index: 5;
+      pointer-events: none;
+      animation: fall linear forwards;
+      font-size: 28px;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(115vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .happy {
+      animation: happy .65s ease;
+    }
+
+    .sad {
+      filter: grayscale(.15);
+      animation: sad .65s ease;
+    }
+
+    @keyframes happy {
+      0%,100% { transform: scale(1); }
+      35% { transform: scale(1.06) rotate(-1deg); }
+      70% { transform: scale(1.03) rotate(1deg); }
+    }
+
+    @keyframes sad {
+      0%,100% { transform: translateY(0); }
+      35% { transform: translateY(8px) rotate(-1deg); }
+      70% { transform: translateY(3px) rotate(1deg); }
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #6d7d90;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <h1>OUR MANDATORY UNIFORM</h1>
+    <p class="subtitle">One team • One goal • One success</p>
+
+    <div class="photo-wrap" id="photoWrap" title="Click the picture!">
+      <img class="photo" id="groupPhoto" src="group-photo.jpg" alt="Our group in mandatory uniform">
+    </div>
+
+    <div class="question">Do you like our mandatory uniform?</div>
+
+    <div class="buttons">
+      <button class="yes" onclick="answer('yes')">YES 😊</button>
+      <button class="no" onclick="answer('no')">NO 😢</button>
+    </div>
+
+    <div id="message"></div>
+    <div class="hint">Click the group picture too! ✨</div>
+  </main>
+
+  <script>
+    const photo = document.getElementById("groupPhoto");
+    const message = document.getElementById("message");
+
+    function createParticles(type) {
+      const items = type === "yes"
+        ? ["😊", "🥳", "✨", "💙", "⭐", "🎉"]
+        : ["😢", "☹️", "💧", "🥺", "💙"];
+
+      for (let i = 0; i < 24; i++) {
+        const p = document.createElement("div");
+        p.className = "particle";
+        p.textContent = items[Math.floor(Math.random() * items.length)];
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.animationDuration = (2.5 + Math.random() * 3) + "s";
+        p.style.animationDelay = (Math.random() * .8) + "s";
+        p.style.fontSize = (20 + Math.random() * 20) + "px";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 6500);
+      }
+    }
+
+    function animatePhoto(type) {
+      photo.classList.remove("happy", "sad");
+      void photo.offsetWidth;
+      photo.classList.add(type);
+      setTimeout(() => photo.classList.remove(type), 700);
+    }
+
+    function answer(type) {
+      if (type === "yes") {
+        message.textContent = "Yay! We look great in our mandatory uniform! 😊🎉";
+      } else {
+        message.textContent = "Aww... we still have to wear it! 😢";
+      }
+
+      animatePhoto(type);
+      createParticles(type);
+    }
+
+    document.getElementById("photoWrap").addEventListener("click", () => {
+      message.textContent = "Our group looks awesome! 😊✨";
+      animatePhoto("happy");
+      createParticles("yes");
+    });
+  </script>
+</body>
+</html>
